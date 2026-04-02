@@ -1,0 +1,757 @@
+
+<style>
+.gw{font-size:13px;font-family:-apple-system,sans-serif;color:#1a1a1a}
+.tabs{display:flex;gap:3px;flex-wrap:wrap;border-bottom:2px solid #ddd;margin-bottom:0}
+button.t{padding:5px 9px;border-radius:5px 5px 0 0;border:1px solid #ccc;background:#f4f4f4;color:#666;cursor:pointer;font-size:10px;font-weight:500;border-bottom:none;margin-bottom:-2px;white-space:nowrap;font-family:inherit;line-height:1.4}
+button.t:hover{background:#e8e8e8}
+button.t.on{background:#1E2761;border-color:#1E2761;color:#fff;border-bottom:2px solid #1E2761}
+.page{display:none;padding:14px 0 2rem}.page.on{display:block}
+.pt{font-size:15px;font-weight:600;color:#1E2761;margin-bottom:3px}
+.ps{font-size:11px;color:#666;margin-bottom:12px;line-height:1.6;font-style:italic}
+.sl{font-size:10px;font-weight:600;letter-spacing:.04em;color:#999;margin:14px 0 7px;border-top:1px solid #eee;padding-top:10px;text-transform:uppercase}
+.cx{border-left:3px solid #534AB7;background:#EEEDFE;border-radius:0 6px 6px 0;padding:8px 12px;font-size:11px;color:#3C3489;line-height:1.7;margin:8px 0}
+.wx{border-left:3px solid #E24B4A;background:#FCEBEB;border-radius:0 6px 6px 0;padding:8px 12px;font-size:11px;color:#791F1F;line-height:1.7;margin:8px 0}
+.nx{border-left:3px solid #0F6E56;background:#E1F5EE;border-radius:0 6px 6px 0;padding:8px 12px;font-size:11px;color:#085041;line-height:1.7;margin:8px 0}
+.ax{border-left:3px solid #BA7517;background:#FAEEDA;border-radius:0 6px 6px 0;padding:8px 12px;font-size:11px;color:#633806;line-height:1.7;margin:8px 0}
+.tb{width:100%;border-collapse:collapse;font-size:11px;margin:7px 0}
+.tb th{padding:6px 8px;font-weight:600;background:#1E2761;color:#fff;text-align:left}
+.tb td{padding:6px 8px;color:#555;border-bottom:1px solid #eee;vertical-align:top;line-height:1.6}
+.tb tr:nth-child(even) td{background:#fafafa}
+.rh{font-weight:600;color:#1E2761;background:#E8EBF7!important;white-space:nowrap}
+.tag{display:inline-block;font-size:10px;padding:1px 5px;border-radius:3px;font-weight:600;margin:1px}
+.tr2{background:#FCEBEB;color:#791F1F}.tg2{background:#E1F5EE;color:#085041}.ta2{background:#FAEEDA;color:#633806}
+.tp2{background:#EEEDFE;color:#3C3489}.tb22{background:#E6F1FB;color:#0C447C}.tn2{background:#E8EBF7;color:#1E2761}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:7px 0}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;margin:7px 0}
+.cd{border:1px solid #eee;border-radius:8px;padding:10px;background:#fafafa}
+.cdh{font-size:12px;font-weight:600;color:#1a1a1a;margin-bottom:4px}
+.cdb{font-size:11px;color:#555;line-height:1.6}
+.cdb li,.srb li,.fwb li,.enb li,.sub-b li{margin-left:14px;margin-bottom:2px}
+.ch{display:flex;flex-wrap:wrap;align-items:center;gap:3px;margin:8px 0}
+.cb{padding:4px 10px;border-radius:5px;font-size:11px;font-weight:600}
+.ca{color:#aaa;font-size:15px}
+.steps{display:flex;flex-direction:column}
+.step{display:flex}
+.sl2{display:flex;flex-direction:column;align-items:center;width:36px;flex-shrink:0}
+.sd{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex-shrink:0}
+.sln{width:2px;flex:1;min-height:12px}
+.sr{flex:1;padding:0 0 15px 10px}
+.srt{font-size:12px;font-weight:600;color:#1a1a1a;margin-bottom:3px;margin-top:3px}
+.srb{font-size:11px;color:#555;line-height:1.7}
+.fw{border-radius:8px;margin-bottom:6px;overflow:hidden}
+.fwh{padding:9px 13px;display:flex;align-items:flex-start;gap:10px}
+.fwn{width:26px;height:26px;border-radius:50%;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.fwb{padding:8px 13px 10px 49px;font-size:11px;line-height:1.7;border-top:1px solid rgba(255,255,255,.2)}
+.mf{display:flex;flex-wrap:wrap;gap:5px;margin:10px 0;align-items:center}
+.mb{flex:1;min-width:90px;border-radius:7px;padding:7px 9px;cursor:pointer;color:white}
+.mb:hover{opacity:.85}
+.mbn{font-size:9px;font-weight:600;opacity:.75}
+.mbt{font-size:11px;font-weight:600;margin:2px 0}
+.mbs{font-size:9px;opacity:.8;line-height:1.4}
+.ma{color:#aaa;font-size:16px;display:flex;align-items:center}
+.md{border:1px solid #eee;border-radius:8px;padding:12px;margin-top:8px;display:none}
+.md.on{display:block}
+.md h4{font-size:12px;font-weight:600;color:#1E2761;margin-bottom:6px}
+.md p,.md li{font-size:11px;color:#555;line-height:1.7}
+.md ul{margin-left:14px;margin-top:4px}
+.cap{border:1px solid #eee;border-radius:8px;overflow:hidden;margin-bottom:7px}
+.caphd{display:flex;align-items:center;gap:8px;padding:8px 12px;background:#fafafa;cursor:pointer;user-select:none}
+.capico{width:28px;height:28px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff;flex-shrink:0}
+.capnm{flex:1;font-size:12px;font-weight:600;color:#1a1a1a}
+.capbd{display:none;border-top:1px solid #eee}
+.capbd.on{display:block}
+.crow{display:grid;grid-template-columns:1fr 90px 1fr 100px;border-bottom:1px solid #eee}
+.crow:last-child{border-bottom:none}
+.cc{padding:7px 10px;font-size:11px;color:#555;border-right:1px solid #eee;line-height:1.5}
+.cc:last-child{border-right:none}
+.cchd{grid-column:1/-1;padding:4px 10px;font-size:9px;font-weight:600;color:#888;background:#f8f8f8;border-bottom:1px solid #eee;text-transform:uppercase}
+.cn{font-size:11px;font-weight:600;color:#1a1a1a;margin-bottom:1px}
+.cs{font-size:10px;color:#999;line-height:1.4}
+.ph{display:inline-block;font-size:10px;padding:2px 7px;border-radius:3px;font-weight:600}
+.ph1{background:#FCEBEB;color:#791F1F}.ph2{background:#FAEEDA;color:#633806}.ph3{background:#E1F5EE;color:#085041}
+.phases{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:7px 0}
+.phc{border-radius:8px;overflow:hidden}
+.phhd{padding:9px 12px}
+.pht{font-weight:600;font-size:12px}.phs{font-size:10px;opacity:.85;margin-top:1px}
+.phbd{padding:9px 12px;background:#fafafa}
+.phi{font-size:10px;color:#555;line-height:1.7;display:flex;gap:4px;align-items:flex-start;margin-bottom:1px}
+.phd{width:4px;height:4px;border-radius:50%;margin-top:5px;flex-shrink:0}
+.dcards{display:flex;flex-direction:column;gap:10px;margin:8px 0}
+.dcard{border:1px solid #eee;border-radius:8px;overflow:hidden}
+.dcardh{padding:10px 13px;display:flex;align-items:center;gap:10px;background:#E8EBF7}
+.dnum{width:32px;height:32px;border-radius:50%;background:#1E2761;color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0}
+.dt{font-size:13px;font-weight:600;color:#1E2761}
+.ds{font-size:10px;color:#888;margin-top:1px}
+.dcardb{padding:10px 13px;background:#fafafa;display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.dopt{border-radius:6px;padding:8px 10px;font-size:10px;line-height:1.6}
+.docg{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:7px 0}
+.docc{border-radius:8px;overflow:hidden}
+.docch{padding:8px 12px;font-size:11px;font-weight:600;color:#fff}
+.doccb{padding:9px 12px;font-size:10px;color:#555;line-height:1.7;background:#fafafa}
+.doccb li{margin-left:12px;margin-bottom:3px}
+.must{font-weight:600;color:#791F1F;font-size:10px;margin-bottom:4px}
+.rec{font-weight:600;color:#0F6E56;font-size:10px;margin-top:8px;margin-bottom:4px}
+.sub-p{border-radius:8px;overflow:hidden;margin-bottom:8px}
+.sub-h{padding:9px 13px;font-size:12px;font-weight:600;color:#fff}
+.sub-b{padding:10px 13px;display:grid;grid-template-columns:1fr 1fr;gap:10px;background:#fafafa}
+.sub-b h4{font-size:11px;font-weight:600;color:#1a1a1a;margin-bottom:4px}
+.ent{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:8px 0}
+.enc{border-radius:8px;overflow:hidden}
+.enh{padding:9px 12px;font-size:12px;font-weight:600;color:#fff}
+.enb{padding:10px 12px;font-size:11px;color:#555;line-height:1.7;background:#fafafa}
+.svg-w{background:#fafafa;border-radius:10px;padding:12px;margin:8px 0;overflow-x:auto;text-align:center}
+.spc-hd{padding:6px 12px;border-radius:6px;font-size:11px;font-weight:600;margin-bottom:7px}
+</style>
+
+<div class="gw">
+<div class="tabs" id="mainTabs">
+  <button class="t on" onclick="sp(0)">0｜三張流程圖</button>
+  <button class="t" onclick="sp(1)">1｜全局觀</button>
+  <button class="t" onclick="sp(2)">2｜痛點診斷</button>
+  <button class="t" onclick="sp(3)">3｜五大維度</button>
+  <button class="t" onclick="sp(4)">4｜管控模式</button>
+  <button class="t" onclick="sp(5)">5｜組織架構</button>
+  <button class="t" onclick="sp(6)">6｜主體型態</button>
+  <button class="t" onclick="sp(7)">7｜總部五大職能</button>
+  <button class="t" onclick="sp(8)">8｜制度框架</button>
+  <button class="t" onclick="sp(9)">9｜七大機制</button>
+  <button class="t" onclick="sp(10)">10｜五大決策分析</button>
+  <button class="t" onclick="sp(11)">11｜HR人才專項</button>
+  <button class="t" onclick="sp(12)">12｜其他專項</button>
+  <button class="t" onclick="sp(13)">13｜文件產出清單</button>
+  <button class="t" onclick="sp(14)">14｜回歸與循環</button>
+  <button class="t" onclick="sp(15)">15｜18月路線圖</button>
+</div>
+
+<!-- P0 三張流程圖 -->
+<div class="page on" id="p0">
+<div class="pt">三張流程圖：全局觀・細節邏輯・循環邏輯</div>
+<div class="ps">三張圖用途不同，互相補充。三個SVG檔案已可在上方附件下載，可用Figma・Illustrator・Inkscape等工具編輯。</div>
+<div class="g3">
+<div class="cd"><div class="cdh">① 全局觀</div><div class="cdb">主線邏輯：從痛點到落地的完整流程。適合向執行長・董事長簡報。看法：從上到下是時間順序，D1–D5是決策先後，兩個執行柱（制度機制＆HR專項）是同步推進。</div></div>
+<div class="cd"><div class="cdh">② 細節邏輯流程圖</div><div class="cdb">HR六大專項、三層制度體系、五大決策之間的交叉依賴關係。適合給GMO統籌人員使用，知道「先做什麼、後做什麼、哪個前置條件沒完成就不能啟動」。</div></div>
+<div class="cd"><div class="cdh">③ 循環邏輯圖</div><div class="cdb">各階段產出哪些文件、完成後如何緩解七大痛點、18個月後如何持續優化循環。適合追蹤治理建設進度和評估效果時使用。</div></div>
+</div>
+<div class="sl">本頁簽框架閱讀建議</div>
+<table class="tb"><thead><tr><th>頁簽</th><th>內容</th><th>主要受眾</th><th>建議閱讀時機</th></tr></thead>
+<tbody>
+<tr><td class="rh">0｜三張流程圖</td><td>全局觀・細節邏輯・循環邏輯說明</td><td>所有人</td><td>第一次閱讀時</td></tr>
+<tr><td class="rh">1｜全局觀</td><td>完整框架串接邏輯（文字版）</td><td>所有人</td><td>第一次閱讀時</td></tr>
+<tr><td class="rh">2｜痛點診斷</td><td>七大風險，為什麼現在要做</td><td>執行長・董事長</td><td>說服決策者時</td></tr>
+<tr><td class="rh">3｜五大維度</td><td>解決方向，有優先序</td><td>執行長・GMO</td><td>建立共識時</td></tr>
+<tr><td class="rh">4｜管控模式</td><td>三維度判斷・升降級條件</td><td>執行長・董事長</td><td>確認管控方向時</td></tr>
+<tr><td class="rh">5｜組織架構</td><td>層次設計・報告線・子公司組織設置</td><td>執行長・HR・GM</td><td>設計組織時</td></tr>
+<tr><td class="rh">6｜主體型態</td><td>分公司vs子公司vs外包如何選</td><td>執行長・法務</td><td>評估設立新主體時</td></tr>
+<tr><td class="rh">7｜總部五大職能</td><td>職責・能力等級標準・重要性・連動</td><td>執行長・GMO</td><td>盤點能力缺口時</td></tr>
+<tr><td class="rh">8｜制度框架</td><td>三層制度・上下依存關係</td><td>GMO・法務</td><td>建立制度文件時</td></tr>
+<tr><td class="rh">9｜七大機制</td><td>閉環機制・具體場景</td><td>GMO・各部門</td><td>設計機制流程時</td></tr>
+<tr><td class="rh">10｜五大決策分析</td><td>D1–D5各自的選項分析・觸發效果</td><td>執行長・董事長</td><td>做決策前</td></tr>
+<tr><td class="rh">11｜HR人才專項</td><td>六大核心專項・啟動條件・依賴順序</td><td>HR負責人・GMO</td><td>推進HR工作時</td></tr>
+<tr><td class="rh">12｜其他專項</td><td>一定要做・建議做・預留接口的分類</td><td>GMO・IT・法務</td><td>排優先序時</td></tr>
+<tr><td class="rh">13｜文件產出清單</td><td>各階段必須/建議產出哪些文件</td><td>GMO・所有負責人</td><td>追蹤推進進度時</td></tr>
+<tr><td class="rh">14｜回歸與循環</td><td>各階段完成如何緩解痛點・持續優化循環</td><td>執行長・GMO</td><td>評估治理效果時</td></tr>
+<tr><td class="rh">15｜18月路線圖</td><td>三階段行動清單</td><td>GMO・執行團隊</td><td>推進執行時</td></tr>
+</tbody></table>
+</div>
+
+<!-- P1 全局觀 -->
+<div class="page" id="p1">
+<div class="pt">全局觀：整體框架串接邏輯</div>
+<div class="ps">整個框架是一條有因果關係的邏輯鏈，最後回饋形成循環——不是做完就結束，而是持續優化。</div>
+<div class="ch">
+<span class="cb" style="background:#FCEBEB;color:#791F1F">①痛點</span><span class="ca">→</span>
+<span class="cb" style="background:#EEEDFE;color:#3C3489">②五大維度</span><span class="ca">→</span>
+<span class="cb" style="background:#FAEEDA;color:#633806">③管控模式</span><span class="ca">→</span>
+<span class="cb" style="background:#E8EBF7;color:#1E2761">④組織架構</span><span class="ca">→</span>
+<span class="cb" style="background:#E1F5EE;color:#085041">⑤總部職能</span><span class="ca">→</span>
+<span class="cb" style="background:#E6F1FB;color:#0C447C">⑥制度+機制</span><span class="ca">→</span>
+<span class="cb" style="background:#FAEEDA;color:#633806">⑦HR+其他專項</span><span class="ca">→</span>
+<span class="cb" style="background:#E1F5EE;color:#085041">⑧落地執行</span><span class="ca">→</span>
+<span class="cb" style="background:#FCEBEB;color:#791F1F">↩回饋緩解痛點</span>
+</div>
+<table class="tb"><thead><tr><th>步驟</th><th>議題</th><th>為什麼在這個位置</th><th>沒做好會怎樣</th><th>頁簽</th></tr></thead>
+<tbody>
+<tr><td class="rh">第一步</td><td><span class="tag tr2">痛點診斷</span></td><td>有痛點或對痛點有共鳴，才能展開後續</td><td>框架變教科書，無人有動力執行</td><td>2</td></tr>
+<tr><td class="rh">第二步</td><td><span class="tag tp2">五大維度</span></td><td>解決問題需要從哪五個面向下手，有優先序，缺一不可</td><td>頭痛醫頭，永遠解決不完</td><td>3</td></tr>
+<tr><td class="rh">第三步</td><td><span class="tag ta2">管控模式</span></td><td>所有後續設計的上游決策，選錯後面全部要重做</td><td>授權矩陣、制度、GM選人全部走錯方向</td><td>4</td></tr>
+<tr><td class="rh">第四步</td><td><span class="tag tn2">組織架構</span></td><td>管控模式定了之後，建立對應的組織層次和報告線；同時確認主體型態</td><td>組織架構設計錯誤，管控模式無法落地</td><td>5・6</td></tr>
+<tr><td class="rh">第五步</td><td><span class="tag tg2">總部五大職能</span></td><td>明確總部每個職能的職責、所需能力、能力等級標準與缺口</td><td>總部角色不清楚，各職能重工或缺位</td><td>7</td></tr>
+<tr><td class="rh">第六步</td><td><span class="tag tb22">制度＋機制</span></td><td>建立三層制度文件體系與七大管控機制閉環，讓定位能被執行</td><td>有制度沒機制，制度只是文件</td><td>8・9</td></tr>
+<tr><td class="rh">第七步</td><td><span class="tag ta2">HR全盤＋其他專項</span></td><td>HR六大核心專項有嚴格依賴順序，其他專項區分「一定要做・建議做・預留接口」</td><td>專項倒序啟動導致大量重工</td><td>11・12</td></tr>
+<tr><td class="rh">第八步</td><td><span class="tag tg2">落地執行</span></td><td>按18個月路線圖，有時程・有負責人・有文件產出</td><td>框架漂亮，無人執行</td><td>13・15</td></tr>
+<tr><td class="rh">回饋循環</td><td><span class="tag tr2">回歸緩解痛點</span></td><td>每個階段的完成，追蹤到對應哪些痛點的緩解程度，持續優化</td><td>不知道治理建設有沒有效果</td><td>14</td></tr>
+</tbody></table>
+<div class="cx"><strong style="font-weight:600">頁簽10（五大決策詳細分析）</strong>補充了D1/D3/D4/D5的詳細選項分析，供執行長做決策前參考。D2管控模式的詳細說明在頁簽4，D1/D3/D4/D5在頁簽10。</div>
+</div>
+
+<!-- P2 痛點診斷 -->
+<div class="page" id="p2">
+<div class="pt">業界常見沒有集團治理的風險整理</div>
+<div class="ps">七個風險依嚴重程度排序。每個痛點都有對應的治理維度解方，以及在哪個階段開始緩解。</div>
+<div class="g2">
+<div class="cd" style="border-top:3px solid #E24B4A"><div class="cdh"><span class="tag tr2">極高</span> ① 合規與聲譽崩毀</div><div class="cdb">子公司的法律風險直接穿透母公司，一個工安事故可以讓母公司面臨數百萬美元的訴訟。<br><span class="tag tg2" style="margin-top:3px;display:inline-block">五大維度-01：合規治理</span><span class="tag tp2" style="margin-top:3px;display:inline-block">第一階段開始緩解</span></div></div>
+<div class="cd" style="border-top:3px solid #E24B4A"><div class="cdh"><span class="tag tr2">高</span> ② 資訊黑箱與預警失能</div><div class="cdb">虧損或弊端發生時，母公司往往最後才知道，且已無力挽回。<br><span class="tag tg2" style="margin-top:3px;display:inline-block">五大維度-05：數據治理・月報機制</span><span class="tag ta2" style="margin-top:3px;display:inline-block">月報建立後立即緩解</span></div></div>
+<div class="cd" style="border-top:3px solid #E24B4A"><div class="cdh"><span class="tag tr2">高</span> ③ 戰略斷層與執行偏離</div><div class="cdb">子公司各自為政，技術標準走樣，不同市場的作法相互矛盾。<br><span class="tag tg2" style="margin-top:3px;display:inline-block">五大維度-02：戰略對齊</span><span class="tag ta2" style="margin-top:3px;display:inline-block">第二階段職等架構完成後明顯改善</span></div></div>
+<div class="cd" style="border-top:3px solid #BA7517"><div class="cdh"><span class="tag ta2">中</span> ④ 總部角色錯位</div><div class="cdb">總部用管業務的邏輯管子公司，管太細無法運作，放太鬆出事了沒人負責。<br><span class="tag tg2" style="margin-top:3px;display:inline-block">五大維度-01+02</span><span class="tag tp2" style="margin-top:3px;display:inline-block">授權矩陣建立後改善</span></div></div>
+<div class="cd" style="border-top:3px solid #BA7517"><div class="cdh"><span class="tag ta2">中</span> ⑤ 集團學習失能</div><div class="cdb">一個地區的成功作法，其他地區永遠不知道，規模越大浪費越多。<br><span class="tag tg2" style="margin-top:3px;display:inline-block">五大維度-04：資源綜效・知識管理</span><span class="tag ta2" style="margin-top:3px;display:inline-block">第二階段知識庫建立後改善</span></div></div>
+<div class="cd" style="border-top:3px solid #BA7517"><div class="cdh"><span class="tag ta2">中</span> ⑥ 決策僵化與商機流失</div><div class="cdb">什麼事都要請示總部，子公司沒辦法快速反應市場，出了問題又找不到人負責。<br><span class="tag tg2" style="margin-top:3px;display:inline-block">五大維度-03：權責決策</span><span class="tag tp2" style="margin-top:3px;display:inline-block">授權矩陣完成後改善</span></div></div>
+<div class="cd" style="border-top:3px solid #BA7517;grid-column:1/-1"><div class="cdh"><span class="tag ta2">中</span> ⑦ 營運重工與資源碎片化</div><div class="cdb">每家子公司各自採購、各自建系統、各自找供應商，規模帶來的好處完全無法實現，反而更貴。<br><span class="tag tg2" style="margin-top:3px;display:inline-block">五大維度-04：資源綜效</span><span class="tag ta2" style="margin-top:3px;display:inline-block">第二階段採購統籌後改善</span></div></div>
+</div>
+<div class="wx">⚠ 最緊急：用「分公司」在境外承接工程業務，工安事故的法律責任沒有防火牆，直接落在台灣母公司頭上。這是存亡級威脅，應優先評估法律架構調整。</div>
+</div>
+
+<!-- P3 五大維度 -->
+<div class="page" id="p3">
+<div class="pt">治理邏輯：五大維度有優先序，不是並列</div>
+<div class="ps">先建地基，再蓋樓。合規是地基・戰略是樑柱・權責是門窗・資源是裝潢・數據是儀表板。</div>
+<div class="steps">
+<div class="step"><div class="sl2"><div class="sd" style="background:#FCEBEB;color:#791F1F">01</div><div class="sln" style="background:#E24B4A;opacity:.2"></div></div>
+<div class="sr"><div class="srt">合規與頂層治理 <span class="tag tr2">地基・生存前提</span></div>
+<div class="srb">白話說：確保集團不因子公司的一個錯誤而全面崩潰。<br>三條合規紅線：<ul><li>① 法律紅線：各國工安法規（美國OSHA）・勞工法・建設業許可・環保規定</li><li>② 財務紅線：子公司不得自行對外借款・不得未經核准開戶・不得對外擔保</li><li>③ 道德紅線：反行賄・利益衝突揭露・關係人交易透明</li></ul>
+核心行動：<ul><li>① 評估法律架構調整（分公司→子公司）</li><li>② 制定集團行為準則，所有員工簽署確認</li><li>③ 建立匿名舉報管道</li><li>④ 每年至少一次內部稽核</li></ul></div></div></div>
+<div class="step"><div class="sl2"><div class="sd" style="background:#EEEDFE;color:#3C3489">02</div><div class="sln" style="background:#534AB7;opacity:.2"></div></div>
+<div class="sr"><div class="srt">戰略對齊 <span class="tag tp2">樑柱・意志傳導</span></div>
+<div class="srb">白話說：確保海外子公司做的事，和總部想要的方向一致。<br>五個框架層次（缺一不可）：<ul><li>① 戰略框架：集團願景・年度目標・各子公司分工責任</li><li>② 績效框架：全集團統一KPI定義方式（毛利率・工安事故・完工認定標準）</li><li>③ 行為框架（企業文化）：制度沒覆蓋到的灰色地帶，靠文化做決定</li><li>④ 溝通框架：月報格式統一・例行會議機制・資訊共享規則</li><li>⑤ 制度框架：把前四個框架固定成文字，人換了制度還在</li></ul></div></div></div>
+<div class="step"><div class="sl2"><div class="sd" style="background:#E6F1FB;color:#0C447C">03</div><div class="sln" style="background:#185FA5;opacity:.2"></div></div>
+<div class="sr"><div class="srt">權責決策 <span class="tag tb22">門窗・反應速度</span></div>
+<div class="srb">白話說：把「誰能決定什麼、誰要負責」寫清楚，讓子公司不需要每件事都問總部。<br>核心工具：<ul><li>① 授權矩陣：依財務金額・業務類型・人事層級設定各層的決策權限</li><li>② RACI框架：R（負責執行）・A（最終核准）・C（需要諮詢）・I（需要知會）</li><li>③ 授權文件正式化：把授權矩陣固定下來，子公司GM簽署確認（大家對邊界達成共識的書面記錄）</li></ul></div></div></div>
+<div class="step"><div class="sl2"><div class="sd" style="background:#E1F5EE;color:#085041">04</div><div class="sln" style="background:#1D9E75;opacity:.2"></div></div>
+<div class="sr"><div class="srt">資源綜效 <span class="tag tg2">裝潢・獲利優化</span></div>
+<div class="srb">白話說：集團規模的意義是「一加一大於二」。四種可共享資源：<ul><li>① 技術知識：每個完工專案產出標準化工程總結報告，存入集團知識庫</li><li>② 財務資金：建立集團資金池，子公司閒置資金統一調度</li><li>③ 採購議價：合併多家子公司的採購量，統一跟供應商談框架合約</li><li>④ 人才調度：建立集團人才資料庫，技術專家可跨子公司支援</li></ul></div></div></div>
+<div class="step"><div class="sl2"><div class="sd" style="background:#FAEEDA;color:#633806">05</div><div class="sln" style="background:transparent"></div></div>
+<div class="sr"><div class="srt">數據治理（含ERP） <span class="tag ta2">儀表板・持續貫穿</span></div>
+<div class="srb">白話說：讓總部能即時看到子公司在發生什麼事。四個工具層次：<ul><li>① 月報機制：統一月報模板，每月固定日繳交（立即啟動）</li><li>② 預警指標：5–8個關鍵指標，觸發就通報，不等月報（立即啟動）</li><li>③ 財務系統整合：統一會計科目，總部可即時查閱（6–12個月）</li><li>④ ERP導入：把已定義的制度系統化，三層制度完成後才能選型</li></ul>
+重要提醒：ERP是把「已定義好的制度」系統化，沒有制度，ERP只是昂貴的Excel。</div></div></div>
+</div>
+</div>
+
+<!-- P4 管控模式 -->
+<div class="page" id="p4">
+<div class="pt">管控模式選擇：三個維度決定怎麼管</div>
+<div class="ps">管控模式是所有後續設計的上游決策。（D2決策的詳細分析請見頁簽10）</div>
+<table class="tb"><thead><tr><th>判斷維度</th><th>定義</th><th>您的業務評估</th><th>對管控模式的影響</th></tr></thead>
+<tbody>
+<tr><td class="rh">業務相關度</td><td>子公司業務與母公司核心業務的關聯程度</td><td>高度相關——技術標準來自母公司，子公司銷售母公司的技術服務</td><td>相關度高→總部需深度介入，保護技術標準和品牌一致性</td></tr>
+<tr><td class="rh">業務重要度</td><td>子公司對集團整體戰略的重要程度</td><td>高度重要——美日是集團海外擴張核心市場</td><td>重要度高→不能放任子公司自主，戰略方向總部掌控</td></tr>
+<tr><td class="rh">業務成熟度</td><td>子公司業務的發展階段（起步/成長/成熟）</td><td>起步至成長期——分公司剛設立，管理尚未系統化</td><td>成熟度低→需強的總部介入，運營管控型過渡</td></tr>
+</tbody></table>
+<div class="g3" style="margin:10px 0">
+<div class="cd"><div class="cdh">財務管控型 <span class="tag" style="background:#F1EFE8;color:#444441">不適用</span></div><div class="cdb">只看財報，子公司高度自治。適合與主業完全不相關的投資型業務。您的業務技術相關度高、重要度高，不適合。</div></div>
+<div class="cd" style="border:2px solid #1D9E75;background:#E1F5EE"><div class="cdh">戰略管控型 <span class="tag tg2">建議採用（成熟後目標）</span></div><div class="cdb">總部管：財務結果・技術標準・重大投資・人事任免・風險預警。子公司在這個框架內自主日常決策。前提：總部需有真正的戰略能力。</div></div>
+<div class="cd"><div class="cdh">運營管控型 <span class="tag ta2">初期過渡使用</span></div><div class="cdb">介入各職能日常管理，派駐全程把關——您現在「帶半年」就是這個模式。達到升級條件後，正式宣告升為戰略管控型。</div></div>
+</div>
+<div class="g2">
+<div class="cd"><div class="cdh" style="color:#085041">升級條件：達任兩項＋必須同時滿足⑤</div><div class="cdb"><ul><li>① 財務自立：連續2年達成預算目標</li><li>② 人才根植：GM及核心團隊穩定，流動率低</li><li>③ 制度內化：稽核無重大缺失，SOP已落地</li><li>④ 市場規模：年營收達到集團設定門檻</li><li>⑤ 風險可視（必要條件）：總部可即時看到子公司數據</li></ul>★ 升降級必須「正式宣告」並更新授權文件</div></div>
+<div class="cd"><div class="cdh" style="color:#791F1F">降級條件：任一情況出現即啟動評估</div><div class="cdb"><ul><li>① 財務連續兩季重大偏離，且無可信的改善計畫</li><li>② 發現重大合規問題（觸及法律或道德紅線）</li><li>③ GM異動導致管理真空，無合適接班人</li></ul>降級也必須正式宣告，避免總部以為放權了、子公司以為還在被管的雙重錯位。</div></div>
+</div>
+</div>
+
+<!-- P5 組織架構 -->
+<div class="page" id="p5">
+<div class="pt">組織架構與報告線設計（含子公司內部組織設置）</div>
+<div class="ps">組織架構和子公司組織設置放在一起，方便對照「集團層次」和「子公司內部層次」的關係。報告線設計見頁簽5。</div>
+<div class="cx">報告線的本質是：「你的工作結果由誰評估，誰有權決定你的去留和薪酬」。搞清楚這個，才能設計出有效的治理架構。</div>
+<div class="g3">
+<div class="cd" style="border-top:3px solid #1E2761"><div class="cdh">台灣總部</div><div class="cdb">戰略決策者・資本配置者・制度制定者。總部做的事，子公司自己做要不到、做不好，或做了會產生衝突。負責：集團戰略方向・重大投資決策・技術標準制定・人事任免框架・風險監控・共享資源統籌</div></div>
+<div class="cd" style="border-top:3px solid #534AB7"><div class="cdh">美日子公司</div><div class="cdb">業務執行者・在地利潤創造者。在集團框架內自主運作。GM對業務結果負責，在授權範圍內做決定，超出範圍才向總部請示。</div></div>
+<div class="cd" style="border-top:3px solid #BA7517"><div class="cdh">區域中台（未來，視業務規模設立）</div><div class="cdb">區域協調者。當一個地區的子公司超過2–3家，或業務量大到總部直接管成本太高，才需要設立。不是「小總部」，是總部在區域的延伸協調者，負責跨子公司資源調度，不做戰略決策。</div></div>
+</div>
+<div class="sl">三種報告線</div>
+<div class="g3">
+<div class="cd" style="border-top:3px solid #1E2761"><div class="cdh">實線（直接管理線）</div><div class="cdb"><strong style="font-weight:600">含義：</strong>這個人的績效考核・薪資調整・去留，都由實線上方的人決定。<br><strong style="font-weight:600">例子：</strong>子公司GM的實線上方是集團執行長，執行長有權調換GM。<br><strong style="font-weight:600">原則：</strong>每個人只能有一條實線。</div></div>
+<div class="cd" style="border-top:3px solid #534AB7"><div class="cdh">虛線（職能管控線）</div><div class="cdb"><strong style="font-weight:600">含義：</strong>這個職能領域的專業標準，由虛線上方的人制定和監督，但日常工作和薪酬不是由他決定。<br><strong style="font-weight:600">例子：</strong>子公司財務長虛線向集團財務職能報告——告訴他「帳要怎麼記、哪些事需要報批」。</div></div>
+<div class="cd" style="border-top:3px solid #0F6E56"><div class="cdh">雙重報告（派駐人員）</div><div class="cdb"><strong style="font-weight:600">含義：</strong>同時有實線和虛線，這是派駐人員最常見的設計。<br><strong style="font-weight:600">例子：</strong>派駐財務長，實線→子公司GM（日常配合），虛線→集團財務職能（財務標準合規）。<br><strong style="font-weight:600">注意：</strong>必須在聘用合約中寫清楚。</div></div>
+</div>
+<div class="sl">子公司內部組織設置（依業務成熟度）</div>
+<div class="sub-p" style="border:1px solid #BA7517">
+<div class="sub-h" style="background:#854F0B">培育階段（新設0–18個月）— 您的美日分公司目前屬於此類</div>
+<div class="sub-b">
+<div><h4>需要有人負責的核心職能（為什麼這些最重要）</h4><ul>
+<li><strong style="font-weight:600">業務執行職能：</strong>接案・施工・客戶交付。子公司存在的根本，沒有就沒有營收。</li>
+<li><strong style="font-weight:600">財務管理職能：</strong>記帳・帳款收付・成本控制。財務不清楚，母公司無法掌握狀況，也無法合規。</li>
+<li><strong style="font-weight:600">工安合規職能：</strong>工安事故預防與通報。法律責任的核心，特別是美國。</li>
+<li><strong style="font-weight:600">總部溝通職能：</strong>月報填寫・請示協調。確保總部能掌握子公司狀況。</li>
+</ul></div>
+<div><h4>派駐安排與報告線原則</h4><ul>
+<li><strong style="font-weight:600">財務人員由總部派駐：</strong>財務資料是總部掌握子公司狀況的最主要工具，必須忠於集團標準。</li>
+<li><strong style="font-weight:600">其他職能本地招募：</strong>業務・工安・行政等，本地人了解本地市場，更有效率。</li>
+<li><strong style="font-weight:600">派駐財務人員：</strong>實線→子公司GM（日常工作），虛線→集團財務職能（財務標準合規）</li>
+<li>法律諮詢・IT・HR基礎服務不需要子公司自建，由總部統一提供。</li>
+</ul></div>
+</div></div>
+<div class="sub-p" style="border:1px solid #0F6E56;margin-top:8px">
+<div class="sub-h" style="background:#0F6E56">成熟階段（18個月後，達升級條件）— 目標狀態</div>
+<div class="sub-b">
+<div><h4>增加的核心職能（為什麼這時候才需要）</h4><ul>
+<li><strong style="font-weight:600">策略規劃職能：</strong>子公司開始有自己的市場判斷，不再完全依賴總部。</li>
+<li><strong style="font-weight:600">在地HR職能：</strong>員工規模大了，需要專職的在地人才管理。</li>
+<li><strong style="font-weight:600">品質管理職能（QHSE）：</strong>業務量大了，需要系統化的品質管控。</li>
+<li><strong style="font-weight:600">市場發展職能：</strong>主動拓展在地市場和客戶關係。</li>
+</ul></div>
+<div><h4>派駐安排與報告線調整</h4><ul>
+<li>財務長和人事長仍由總部派駐，確保關鍵職能對齊集團標準</li>
+<li>其他職能負責人可以本地人擔任，減少派駐成本</li>
+<li>各職能負責人：實線→子公司GM，虛線→集團對應職能</li>
+</ul></div>
+</div></div>
+<div class="ax">日本特殊注意（跨文化管理）：日本建築業有強烈的師徒制文化，外來主管在現場指揮權會受到挑戰。建議優先採用「本地GM＋派駐技術負責人」的組合。</div>
+</div>
+
+<!-- P6 主體型態 -->
+<div class="page" id="p6">
+<div class="pt">海外主體型態選擇：分公司 vs 子公司 vs 外包</div>
+<div class="ps">設立新主體前先想清楚三個問題，才能選出最適合的型態。</div>
+<div class="cx">快速判斷三個問題：① 如果這個地方出了問題（訴訟・債務・工安），你能接受風險穿透回台灣母公司嗎？② 你打算在這個地方長期深耕，還是試水溫？③ 你的客戶要求你必須是當地法人嗎？</div>
+<div class="ent">
+<div class="enc" style="border:1px solid #E24B4A"><div class="enh" style="background:#791F1F">分公司</div>
+<div class="enb"><p style="margin-bottom:6px"><strong style="font-weight:600">白話說：</strong>母公司伸出去的一隻手，母公司對所有事情負責。</p>
+<strong style="font-weight:600">優點：</strong><ul><li>設立手續相對簡單快速</li><li>管理架構最簡單，成本最低</li></ul>
+<strong style="font-weight:600" style="display:block;margin-top:6px">風險：</strong><ul><li>法律風險完全穿透母公司（工安訴訟・債務・賠償全部由母公司承擔）</li><li>管控工具有限，無法設置獨立董事會</li><li>客戶可能要求當地法人才能簽約</li></ul>
+<span class="tag tr2" style="margin-top:4px;display:inline-block">⚠ 工程業不建議長期用分公司架構</span></div></div>
+<div class="enc" style="border:2px solid #1D9E75"><div class="enh" style="background:#0F6E56">子公司 ★ 建議</div>
+<div class="enb"><p style="margin-bottom:6px"><strong style="font-weight:600">白話說：</strong>在當地成立一個獨立的公司，母公司是股東，但法律上它是獨立的個體。</p>
+<strong style="font-weight:600">優點：</strong><ul><li>法律風險有防火牆（責任限定在子公司的資本範圍）</li><li>管控工具完整（可設置董事會・章程・股東決議）</li><li>可簽所有種類的合約，符合客戶法人要求</li><li>未來如果有IPO計畫，子公司架構相容性最高</li></ul>
+<strong style="font-weight:600" style="display:block;margin-top:6px">風險：</strong><ul><li>設立手續較複雜，需要當地法律顧問</li><li>維運成本較高</li></ul></div></div>
+<div class="enc" style="border:1px solid #888"><div class="enh" style="background:#444441">外包/合作夥伴</div>
+<div class="enb"><p style="margin-bottom:6px"><strong style="font-weight:600">白話說：</strong>找當地公司幫你做，你不設立自己的主體，用合約約束對方。</p>
+<strong style="font-weight:600">優點：</strong><ul><li>固定成本最低</li><li>進入市場最快</li></ul>
+<strong style="font-weight:600" style="display:block;margin-top:6px">風險：</strong><ul><li>通常無法成為主約商</li><li>技術外流風險最高</li><li>客戶關係掌握在對方手上</li></ul></div></div>
+</div>
+<table class="tb"><thead><tr><th>判斷問題</th><th>如果是→建議子公司</th><th>如果否→可以先維持分公司</th></tr></thead>
+<tbody>
+<tr><td class="rh">業務有顯著的訴訟/工安風險嗎？</td><td>是→強烈建議轉子公司（工程業幾乎一定要）</td><td>低風險服務業可以先維持</td></tr>
+<tr><td class="rh">客戶要求你必須是當地法人嗎？</td><td>是→必須設立子公司才能接案</td><td>否→短期可以維持分公司</td></tr>
+<tr><td class="rh">打算長期（3年以上）在這個市場深耕嗎？</td><td>是→早設立比晚設立好，避免以後轉換的麻煩</td><td>試水溫→可以先用分公司或外包</td></tr>
+</tbody></table>
+</div>
+
+<!-- P7 總部五大職能 -->
+<div class="page" id="p7">
+<div class="pt">總部五大職能：職責・能力等級標準・重要性・連動</div>
+<div class="ps">盤點不只是「有沒有」，更重要的是「這個能力目前能做到什麼程度，以及距離集團需要的標準有多遠」。</div>
+<div class="cx"><strong style="font-weight:600">能力等級四個程度：</strong>□ 沒有（沒有人做，也沒有工具或流程）　□ 勉強能做（有人做但不系統，靠個人能力，人一走就消失）　□ 可以做（有明確流程和工具，做得出結果，但效率或深度不足）　□ 做得很好（有系統化流程、工具、文件，品質穩定，新人上手也能維持水準）<br><br><strong style="font-weight:600">什麼叫「已經滿足集團要求」：</strong>當這個能力的缺失不再是集團治理的瓶頸。例如「集團目標分解與追蹤」達到要求的標準是——每年12月前完成目標拆解文件，每季有正式的進度追蹤報告，偏差能在2週內提出改善計畫。</div>
+<div class="cap">
+<div class="caphd" onclick="tc('c1')"><div class="capico" style="background:#791F1F">①</div><div class="capnm">戰略管理職能 <span class="ph ph1">高優先・立即啟動</span></div><span id="c1a" style="color:#888;font-size:12px">▼</span></div>
+<div class="capbd" id="c1b">
+<div class="crow"><div class="cchd">能力項目 → 達到集團要求的標準 → 重要性 → 連動關係 → 盤點</div></div>
+<div class="crow">
+<div class="cc"><div class="cn">集團目標分解與追蹤</div><div class="cs">把集團大目標拆給每家子公司，每季追蹤達標情況</div></div>
+<div class="cc"><span class="ph ph1">高・立即</span></div>
+<div class="cc"><div style="font-size:10px;color:#555"><strong>達到標準：</strong>每年12月前完成目標拆解文件，每季有正式進度追蹤報告，偏差能在2週內提出改善計畫</div><span class="tag tp2">→月報KPI</span><span class="tag tg2">→考核評價機制</span></div>
+<div class="cc" style="font-size:10px">□沒有<br>□勉強能做<br>□可以做<br>□做得很好</div>
+</div>
+<div class="crow">
+<div class="cc"><div class="cn">重大投資決策能力</div><div class="cs">哪些案子要接・多大的資本支出要總部核准</div></div>
+<div class="cc"><span class="ph ph1">高・立即</span></div>
+<div class="cc"><div style="font-size:10px;color:#555"><strong>達到標準：</strong>有明確的審批門檻和標準審批表格，超過門檻的案子有完整的決策流程</div><span class="tag tp2">→授權矩陣設計</span></div>
+<div class="cc" style="font-size:10px">□沒有<br>□勉強能做<br>□可以做<br>□做得很好</div>
+</div>
+<div class="crow">
+<div class="cc"><div class="cn">高層人事管理</div><div class="cs">子公司GM任免・派駐計畫設計</div></div>
+<div class="cc"><span class="ph ph1">高・立即</span></div>
+<div class="cc"><div style="font-size:10px;color:#555"><strong>達到標準：</strong>GM任免有標準評估流程，派駐計畫至少提前3個月規劃，每位GM有1個接班候選人</div><span class="tag tp2">→D3 GM定位</span><span class="tag tp2">→HR③④⑤</span></div>
+<div class="cc" style="font-size:10px">□沒有<br>□勉強能做<br>□可以做<br>□做得很好</div>
+</div>
+<div class="crow">
+<div class="cc"><div class="cn">預算管理</div><div class="cs">年度預算審批、超支警戒線設定</div></div>
+<div class="cc"><span class="ph ph2">中・6個月內</span></div>
+<div class="cc"><div style="font-size:10px;color:#555"><strong>達到標準：</strong>每年有標準的預算編列和審批流程，有超支警戒線和緊急預算申請機制</div><span class="tag tg2">→月報KPI</span></div>
+<div class="cc" style="font-size:10px">□沒有<br>□勉強能做<br>□可以做<br>□做得很好</div>
+</div>
+</div></div>
+
+<div class="cap">
+<div class="caphd" onclick="tc('c2')"><div class="capico" style="background:#0F6E56">②</div><div class="capnm">財務監控職能 <span class="ph ph1">高優先・立即啟動</span></div><span id="c2a" style="color:#888;font-size:12px">▼</span></div>
+<div class="capbd" id="c2b">
+<div class="crow"><div class="cchd">能力項目 → 達到集團要求的標準 → 重要性 → 連動關係 → 盤點</div></div>
+<div class="crow">
+<div class="cc"><div class="cn">財務合規監控</div><div class="cs">子公司財務操作是否符合集團標準，異常及時發現</div></div>
+<div class="cc"><span class="ph ph1">高・立即</span></div>
+<div class="cc"><div style="font-size:10px;color:#555"><strong>達到標準：</strong>有預警指標清單，觸發時48小時內通報GMO；月報財務區塊有標準格式和審閱流程</div><span class="tag tg2">→月報・預警指標</span></div>
+<div class="cc" style="font-size:10px">□沒有<br>□勉強能做<br>□可以做<br>□做得很好</div>
+</div>
+<div class="crow">
+<div class="cc"><div class="cn">法務管理</div><div class="cs">各地合約審查、法規遵循、訴訟風險管理</div></div>
+<div class="cc"><span class="ph ph1">高・立即</span></div>
+<div class="cc"><div style="font-size:10px;color:#555"><strong>達到標準：</strong>有固定的合約審查流程，超過一定金額必須法務確認；各地主要法規清單更新到位</div><span class="tag tr2">→五大維度-01合規</span></div>
+<div class="cc" style="font-size:10px">□沒有<br>□勉強能做<br>□可以做<br>□做得很好</div>
+</div>
+<div class="crow">
+<div class="cc"><div class="cn">集團財務合併報表</div><div class="cs">把各子公司財務數據合併，讓總部看到整體狀況</div></div>
+<div class="cc"><span class="ph ph1">高・立即</span></div>
+<div class="cc"><div style="font-size:10px;color:#555"><strong>達到標準：</strong>每月能產出集團合併財報，各子公司財務科目統一，總部能跨子公司比較財務表現</div><span class="tag ta2">→財務系統整合</span></div>
+<div class="cc" style="font-size:10px">□沒有<br>□勉強能做<br>□可以做<br>□做得很好</div>
+</div>
+<div class="crow">
+<div class="cc"><div class="cn">內部稽核</div><div class="cs">每年定期查核各子公司的財務和流程，主動發現問題</div></div>
+<div class="cc"><span class="ph ph2">中・6個月內</span></div>
+<div class="cc"><div style="font-size:10px;color:#555"><strong>達到標準：</strong>每年至少一次內部稽核；稽核報告有標準格式；缺失項目有追蹤改善機制</div><span class="tag tg2">→七大機制-監督考察</span></div>
+<div class="cc" style="font-size:10px">□沒有<br>□勉強能做<br>□可以做<br>□做得很好</div>
+</div>
+</div></div>
+
+<div class="cap">
+<div class="caphd" onclick="tc('c3')"><div class="capico" style="background:#534AB7">③</div><div class="capnm">人力資源職能 <span class="ph ph1">高優先・部分立即啟動</span></div><span id="c3a" style="color:#888;font-size:12px">▼</span></div>
+<div class="capbd" id="c3b">
+<div class="crow"><div class="cchd">能力項目 → 達到集團要求的標準 → 重要性 → 連動關係 → 盤點</div></div>
+<div class="crow">
+<div class="cc"><div class="cn">全球組織設計（HR①）</div><div class="cs">報告線設計・派駐安排・區域架構演化</div></div>
+<div class="cc"><span class="ph ph1">高・立即</span></div>
+<div class="cc"><div style="font-size:10px;color:#555"><strong>達到標準：</strong>有一份清楚的全球組織架構圖，每個職位的報告線明確標注；派駐安排有書面規則</div><span class="tag tp2">→HR②③基礎</span></div>
+<div class="cc" style="font-size:10px">□沒有<br>□勉強能做<br>□可以做<br>□做得很好</div>
+</div>
+<div class="crow">
+<div class="cc"><div class="cn">全球職等職涯架構（HR②）</div><div class="cs">G1–G12統一職等框架，職涯路徑設計</div></div>
+<div class="cc"><span class="ph ph2">中・D2確認後</span></div>
+<div class="cc"><div style="font-size:10px;color:#555"><strong>達到標準：</strong>各職等的職責定義、決策權限、管理幅度全球統一；各地薪酬帶寬有市場調查依據</div><span class="tag tp2">→HR④⑤前置</span></div>
+<div class="cc" style="font-size:10px">□沒有<br>□勉強能做<br>□可以做<br>□做得很好</div>
+</div>
+<div class="crow">
+<div class="cc"><div class="cn">薪酬與留才機制（HR⑤）</div><div class="cs">短中長期激勵設計</div></div>
+<div class="cc"><span class="ph ph2">中・D3確認後</span></div>
+<div class="cc"><div style="font-size:10px;color:#555"><strong>達到標準：</strong>短中長期薪酬結構文件完成，員工理解激勵機制；GM及以上有長期留才方案</div><span class="tag ta2">→ERP薪酬模組</span></div>
+<div class="cc" style="font-size:10px">□沒有<br>□勉強能做<br>□可以做<br>□做得很好</div>
+</div>
+</div></div>
+
+<div class="cap">
+<div class="caphd" onclick="tc('c4')"><div class="capico" style="background:#1E2761">④</div><div class="capnm">資產管理職能 <span class="ph ph2">中優先・6個月內</span></div><span id="c4a" style="color:#888;font-size:12px">▼</span></div>
+<div class="capbd" id="c4b">
+<div class="crow"><div class="cchd">能力項目 → 達到集團要求的標準 → 重要性 → 連動 → 盤點</div></div>
+<div class="crow">
+<div class="cc"><div class="cn">資金池管理</div><div class="cs">各子公司資金統一調度，跨子公司借調有明確規則</div></div>
+<div class="cc"><span class="ph ph2">中・6個月內</span></div>
+<div class="cc"><div style="font-size:10px;color:#555"><strong>達到標準：</strong>有資金池操作規則文件，跨子公司借調有明確的利率和還款機制</div><span class="tag ta2">→財務管理制度</span></div>
+<div class="cc" style="font-size:10px">□沒有<br>□勉強能做<br>□可以做<br>□做得很好</div>
+</div>
+<div class="crow">
+<div class="cc"><div class="cn">法律架構管理</div><div class="cs">分公司轉子公司的規劃，子公司股權結構管理</div></div>
+<div class="cc"><span class="ph ph2">中・6個月內評估</span></div>
+<div class="cc"><div style="font-size:10px;color:#555"><strong>達到標準：</strong>完成各地法律顧問評估報告，有明確的分公司轉子公司時程和行動計畫</div><span class="tag tr2">→合規風險管控</span></div>
+<div class="cc" style="font-size:10px">□沒有<br>□勉強能做<br>□可以做<br>□做得很好</div>
+</div>
+</div></div>
+
+<div class="cap">
+<div class="caphd" onclick="tc('c5')"><div class="capico" style="background:#BA7517">⑤</div><div class="capnm">經營協調職能 <span class="ph ph2">中優先・6個月內</span></div><span id="c5a" style="color:#888;font-size:12px">▼</span></div>
+<div class="capbd" id="c5b">
+<div class="crow"><div class="cchd">能力項目 → 達到集團要求的標準 → 重要性 → 連動 → 盤點</div></div>
+<div class="crow">
+<div class="cc"><div class="cn">技術標準管理與知識庫</div><div class="cs">制定施工標準，把每個完工專案的成功作法文件化</div></div>
+<div class="cc"><span class="ph ph1">高・立即</span></div>
+<div class="cc"><div style="font-size:10px;color:#555"><strong>達到標準：</strong>每個完工專案有標準化工程總結報告，存入集團知識庫；所有子公司可查閱；每年有最佳實踐分享</div><span class="tag tg2">→五大維度-04</span></div>
+<div class="cc" style="font-size:10px">□沒有<br>□勉強能做<br>□可以做<br>□做得很好</div>
+</div>
+<div class="crow">
+<div class="cc"><div class="cn">工安環保管理</div><div class="cs">各地工安標準落地，工安事故通報機制</div></div>
+<div class="cc"><span class="ph ph1">高・立即</span></div>
+<div class="cc"><div style="font-size:10px;color:#555"><strong>達到標準：</strong>各地工安手冊完成並發布；工安事故24小時內通報機制建立；每季工安巡查執行</div><span class="tag tr2">→五大維度-01合規</span></div>
+<div class="cc" style="font-size:10px">□沒有<br>□勉強能做<br>□可以做<br>□做得很好</div>
+</div>
+<div class="crow">
+<div class="cc"><div class="cn">集中採購管理</div><div class="cs">合併多家子公司的採購量，統一談框架合約</div></div>
+<div class="cc"><span class="ph ph3">低・12個月內</span></div>
+<div class="cc"><div style="font-size:10px;color:#555"><strong>達到標準：</strong>主要採購品項有集團框架合約，各子公司依框架下單，採購成本比各自採購下降10%以上</div><span class="tag tg2">→五大維度-04</span></div>
+<div class="cc" style="font-size:10px">□沒有<br>□勉強能做<br>□可以做<br>□做得很好</div>
+</div>
+</div></div>
+</div>
+
+<!-- P8 制度框架 -->
+<div class="page" id="p8">
+<div class="pt">集團制度框架體系：三層制度，有上下依存關係</div>
+<div class="ps">三層制度不是並列的，是有上下依存關係的——上層制度是下層制度的依據，下層制度是上層制度的細化。先有原則，再有規則，再有細則。</div>
+<div class="nx">您之前提到的三層架構邏輯（第一層：集團治理框架；第二層：各職能治理規則；第三層：各主體制度規則）是正確的，我們用這個邏輯設計。</div>
+<div class="fw" style="background:#E8EBF7;border:1px solid #1E2761">
+<div class="fwh" style="background:#1E2761"><div class="fwn" style="background:white;color:#1E2761">一</div><div style="flex:1;color:white"><div style="font-size:12px;font-weight:600">第一層：集團治理框架文件 <span class="tag tg2" style="background:#CADCFC;color:#1E2761">立即啟動</span></div><div style="font-size:10px;opacity:.85;margin-top:1px">白話說：集團的「憲法」——說清楚我們是誰、相信什麼、不能做什麼，以及整個制度體系的架構</div></div></div>
+<div class="fwb" style="color:#3C3489">包含的內容：<ul><li>① 集團治理原則：總部與子公司的關係、決策機制、各層次的定位和權限</li><li>② 合規底線：三條紅線（法律・財務・道德），以及違反的後果</li><li>③ 集團文化與行為準則：沒有明確規定時，用什麼原則做決定</li><li>④ 制度體系說明：解釋「整個制度體系是什麼樣子、怎麼使用」</li></ul>
+重要性：這是所有其他制度的依據，所有員工（包含在地招募）都必須了解並簽署確認。</div>
+</div>
+<div class="fw" style="background:#E1F5EE;border:1px solid #0F6E56">
+<div class="fwh" style="background:#0F6E56"><div class="fwn" style="background:white;color:#0F6E56">二</div><div style="flex:1;color:white"><div style="font-size:12px;font-weight:600">第二層：各職能治理規則 <span class="tag" style="background:#C8EFE4;color:#085041">6–12個月</span></div><div style="font-size:10px;opacity:.85;margin-top:1px">白話說：說清楚總部的每個職能（HR・財務・IT・工安・採購等）管什麼、怎麼管、管到哪裡為止</div></div></div>
+<div class="fwb" style="color:#085041">每個職能的規則都包含三個問題的答案：<ul><li>① 這個職能的總部角色是什麼？（制定標準？監督？提供服務？）</li><li>② 這個職能管哪些事？管到什麼程度？（哪些事子公司自主，哪些事要報批）</li><li>③ 子公司這個職能的負責人，和總部的關係是什麼？（實線還是虛線？）</li></ul>
+舉例：HR職能治理規則說清楚——「集團HR負責制定職等框架和薪酬帶寬，子公司HR負責日常招募和員工關係管理，薪酬調整在一定範圍內子公司自主，超過範圍要總部審批。」<br><br>★ 第二層制度完成，第三層才能制定（第三層的具體細則必須依據第二層的授權邊界來設計）</div>
+</div>
+<div class="fw" style="background:#FAEEDA;border:1px solid #BA7517">
+<div class="fwh" style="background:#BA7517"><div class="fwn" style="background:white;color:#BA7517">三</div><div style="flex:1;color:white"><div style="font-size:12px;font-weight:600">第三層：各主體的運營制度與規則 <span class="tag" style="background:#EED9B5;color:#633806">6–18個月</span></div><div style="font-size:10px;opacity:.85;margin-top:1px">白話說：子公司在執行業務時，日常工作的具體操作規則（必須符合第一二層的原則）</div></div></div>
+<div class="fwb" style="color:#633806">包含兩大類：<ul><li>① 戰略和運營制度：計畫考核辦法・安全生產規範・重大項目管理・採購管理・財務核算準則（各子公司按照第二層職能規則制定的具體操作辦法）</li><li>② 治理和風控制度：子公司董事會運作規範（若轉為子公司）・風險管理制度・合規管理制度</li></ul>
+★ 三層制度全部完成，ERP才能選型（ERP是把「已定義好的制度」系統化，沒有制度ERP是空殼）</div>
+</div>
+<div class="cx">三層制度的邏輯：第一層定原則和底線（不能違反）→ 第二層定各職能的管控範圍（誰管什麼）→ 第三層定具體操作細則（怎麼做）。</div>
+</div>
+
+<!-- P9 七大機制 -->
+<div class="page" id="p9">
+<div class="pt">集團七大管控機制：形成閉環，附具體場景</div>
+<div class="ps">機制是讓制度能夠實際運轉的方式。七個機制形成一個閉環——任何問題被發現，都會回到「議事決策」進行處理和改善。點擊各機制查看具體場景。</div>
+<div class="mf">
+<div class="mb" style="background:#1E2761" onclick="tm('m1')"><div class="mbn">①</div><div class="mbt">議事決策</div><div class="mbs">重大事項怎麼決定</div></div>
+<div class="ma">→</div>
+<div class="mb" style="background:#534AB7" onclick="tm('m2')"><div class="mbn">②</div><div class="mbt">指揮反饋</div><div class="mbs">決定怎麼傳達和回饋</div></div>
+<div class="ma">→</div>
+<div class="mb" style="background:#0F6E56" onclick="tm('m3')"><div class="mbn">③</div><div class="mbt">請示報告</div><div class="mbs">什麼情況需要請示</div></div>
+<div class="ma">→</div>
+<div class="mb" style="background:#0F6E56" onclick="tm('m4')"><div class="mbn">④</div><div class="mbt">溝通協調</div><div class="mbs">跨單位如何配合</div></div>
+<div class="ma">→</div>
+<div class="mb" style="background:#BA7517" onclick="tm('m5')"><div class="mbn">⑤</div><div class="mbt">考核評價</div><div class="mbs">結果如何評量</div></div>
+<div class="ma">→</div>
+<div class="mb" style="background:#BA7517" onclick="tm('m6')"><div class="mbn">⑥</div><div class="mbt">預警干預</div><div class="mbs">問題提前發現</div></div>
+<div class="ma">→</div>
+<div class="mb" style="background:#791F1F" onclick="tm('m7')"><div class="mbn">⑦</div><div class="mbt">監督考察</div><div class="mbs">主動查核</div></div>
+<div style="display:flex;align-items:center;padding:5px 9px;border-radius:6px;background:#f5f3ee;font-size:10px;color:#888;line-height:1.4;white-space:nowrap">↩ 發現問題<br>回到①</div>
+</div>
+<div style="font-size:10px;color:#999;margin-bottom:6px">點擊上方任意機制查看具體場景說明</div>
+<div class="md" id="m1"><h4>① 議事決策機制</h4><p><strong>「重大事項」的定義：</strong></p><ul><li>財務類：超過授權矩陣金額上限的支出・投資・擔保</li><li>人事類：子公司GM及C-level的任免・派駐安排的重大調整</li><li>業務類：新市場進入・重要客戶合約的策略調整</li><li>法律類：公司章程修訂・重大訴訟的和解決策</li><li>風險類：發現重大合規問題時的處置方案</li></ul><p style="margin-top:6px"><strong>具體場景：</strong>日本子公司想接一個超過授權額度的大案→子公司GM提書面請示→GMO彙整意見→執行長決策核准或調整授權</p></div>
+<div class="md" id="m2"><h4>② 指揮反饋機制</h4><ul><li>每年初：集團目標→拆解成各子公司的年度KPI目標→子公司GM確認簽字</li><li>每季：子公司提交「季度執行進度報告」（目標 vs 實際 vs 偏差原因 vs 改善計畫）</li><li>每月：月報（財務・業務・工安・人事四個區塊）</li></ul><p style="margin-top:6px"><strong>具體場景：</strong>集團年度目標是美國子公司毛利率達25%，但Q2月報顯示只有18%→觸發偏差分析→子公司GM提交原因報告→GMO評估是否需要干預</p></div>
+<div class="md" id="m3"><h4>③ 請示報告機制</h4><p><strong>需要「請示」的場景（事前）：</strong></p><ul><li>要簽超過授權金額的合約</li><li>要調整報價底線（低於集團設定的價格底線）</li><li>要對外承諾超出子公司能力範圍的事項</li></ul><p style="margin-top:6px"><strong>需要「報告」的場景（事後知會）：</strong></p><ul><li>簽了授權範圍內的新合約（月報記錄即可）</li><li>發生了輕微工安事件（立即通報並處理，同步記錄）</li></ul></div>
+<div class="md" id="m4"><h4>④ 溝通協調機制</h4><ul><li>場景一：一個客戶同時在美日兩地有建廠需求，怎麼協調誰是主約商？誰支援誰？收益怎麼分？→需要跨子公司協作流程，由GMO居中協調</li><li>場景二：美國子公司的施工方法解決了一個難題，日本子公司怎麼快速學到？→知識庫查閱機制・定期最佳實踐分享會</li><li>場景三：子公司和總部對某個決策有不同意見→升級路徑：子公司GM→GMO→執行長，每層有固定時限回應</li></ul></div>
+<div class="md" id="m5"><h4>⑤ 考核評價機制</h4><p><strong>考核維度建議：</strong></p><ul><li>財務類（40%）：毛利率・營收達成率・資金利用效率</li><li>業務類（30%）：新客戶開發・重大案子執行・客戶滿意度</li><li>工安合規類（20%）：工安事故率・合規稽核結果</li><li>人才發展類（10%）：團隊穩定性・接班人培養</li></ul><p style="margin-top:6px"><strong>評完結果影響：</strong>年度績效獎金（短期）・薪酬調整・是否繼續派駐・晉升考量（長期）</p></div>
+<div class="md" id="m6"><h4>⑥ 預警干預機制</h4><p><strong>建議的預警指標：</strong></p><ul><li>財務類：毛利率低於目標5個百分點・應收帳款超過60天未收</li><li>業務類：A級客戶合約終止・重大投標失敗</li><li>工安類：任何等級的工安事故發生（立即通報）</li><li>人事類：GM提出辭職・關鍵技術人才流失</li></ul><p style="margin-top:6px"><strong>觸發後的流程：</strong>24–48小時內通報GMO→一週內提「原因分析＋改善計畫」→必要時啟動現場調查</p></div>
+<div class="md" id="m7"><h4>⑦ 監督考察機制</h4><ul><li>每年至少一次內部稽核：由GMO派人或委託外部稽核師到子公司查帳・查流程・查合規情況</li><li>工安安全巡查：每季或半年一次現場工安稽查</li><li>技術品質稽核：確認施工標準是否落地執行</li></ul><p style="margin-top:6px"><strong>具體場景：</strong>年度稽核發現日本子公司施工記錄不完整，可能影響工安追責→列入稽核報告→子公司GM三個月內完成改善→稽核師複查確認</p></div>
+</div>
+
+<!-- P10 五大決策分析 -->
+<div class="page" id="p10">
+<div class="pt">集團五大關鍵決策：詳細選項分析與決策依據（D1/D3/D4/D5）</div>
+<div class="ps">D1–D5有先後順序，前一個決策的選擇影響後一個的選項範圍。D2管控模式的詳細說明在頁簽4，此頁補充D1/D3/D4/D5的詳細分析。</div>
+<div class="dcards">
+<div class="dcard">
+<div class="dcardh"><div class="dnum">D1</div><div><div class="dt">集團終態方向</div><div class="ds">這決定了整個治理架構的設計哲學，以及未來5–10年的路線。選錯了，後面所有設計都要重來。</div></div></div>
+<div class="dcardb">
+<div class="dopt" style="background:#E1F5EE;border:2px solid #1D9E75"><strong style="font-weight:600">★ A｜台灣總部主導全球工程集團</strong><br>總部持有核心技術與人才，海外子公司負責在地接單與執行，技術標準由總部統一定義。<br><strong style="font-weight:600;color:#085041">適合您的理由：</strong>目前您就是這個模式，只是還沒有系統化的治理架構來支撐它。<br><strong style="font-weight:600">觸發：</strong>戰略管控型・HR採「母國中心為主・逐步多國中心」策略・總部五大職能需完整建立</div>
+<div class="dopt" style="background:#fafafa;border:1px solid #eee"><strong style="font-weight:600">B｜區域在地化聯盟</strong><br>各地逐步發展獨立的在地品牌與管理團隊，母公司轉型為技術授權與資本控股角色。<br><strong style="font-weight:600;color:#791F1F">不適合現在的理由：</strong>技術尚在輸出階段，現在選B會導致品質失控，適合5年以上的長期目標。</div>
+<div class="dopt" style="background:#fafafa;border:1px solid #eee"><strong style="font-weight:600">C｜資本市場IPO（上市計畫）</strong><br><strong style="font-weight:600;color:#791F1F">特別要求：</strong>需要獨立董事・審計委員會・完整資訊揭露・稅務架構優化（通常需要在境外設立控股公司）。整個治理架構設計需要以「上市審計標準」為基準。</div>
+</div></div>
+<div class="dcard">
+<div class="dcardh"><div class="dnum">D3</div><div><div class="dt">GM角色定位</div><div class="ds">GM的定位決定授權深度、薪酬結構、總部管控方式，以及子公司組織設計。不同市場（美國/日本）可以選擇不同模式。</div></div></div>
+<div class="dcardb">
+<div class="dopt" style="background:#fafafa;border:1px solid #eee"><strong style="font-weight:600">A｜派駐型技術主管（初期建議）</strong><br>從台灣派信任的人去，技術傳承最直接，文化對齊最容易。<br><strong style="font-weight:600;color:#791F1F">風險：</strong>語言文化障礙・輪調造成管理斷層・客戶關係建立慢<br><strong style="font-weight:600">薪酬結構：</strong>台灣本薪＋海外派駐加給（住房・子女教育・語言培訓補貼等）</div>
+<div class="dopt" style="background:#E1F5EE;border:2px solid #1D9E75"><strong style="font-weight:600">★ B｜本地GM＋派駐技術長（日本首選）</strong><br>本地GM負責文化融入・客戶關係・在地經營；派駐技術長負責技術標準傳承和品質把關。<br><strong style="font-weight:600;color:#085041">適合日本的理由：</strong>師徒制文化下，外來主管現場指揮權受挑戰，本地GM能解決文化阻力。<br><strong style="font-weight:600">注意：</strong>兩人的職責邊界必須非常清楚，否則內部矛盾。</div>
+<div class="dopt" style="background:#fafafa;border:1px solid #eee"><strong style="font-weight:600">C｜本地半導體背景主管（理想難找）</strong><br>在當地找同時懂工程服務、有在地網絡、有建廠背景的人。<br><strong style="font-weight:600;color:#791F1F">困難：</strong>招募週期6–12個月以上，薪酬期望很高，技術漂移風險高（無人盯著）</div>
+</div></div>
+<div class="dcard">
+<div class="dcardh"><div class="dnum">D4</div><div><div class="dt">總部資源投入（GMO設立）</div><div class="ds">治理不是免費的。GMO需要有人・有工具・有授權，才能真正運作。如果不願意在總部投入資源，建議不要啟動治理建設——形式上有制度、實質上沒人執行，比沒有制度更危險。</div></div></div>
+<div class="dcardb">
+<div class="dopt" style="background:#E1F5EE;border:2px solid #1D9E75"><strong style="font-weight:600">★ 輕量型（現在的起點）</strong><br>1人兼任GMO（執行長的左右手）＋外部顧問補位<br><strong style="font-weight:600">可以做的事：</strong>授權矩陣建立・月報模板・第一層制度文件・HR①③啟動<br><strong style="font-weight:600;color:#791F1F">核心風險：</strong>業務工作擠掉治理工作・一人離職系統瓦解<br><strong style="font-weight:600">前提：</strong>這個人必須有執行長的直接授權，否則推不動任何事</div>
+<div class="dopt" style="background:#fafafa;border:1px solid #eee"><strong style="font-weight:600">標準型（6個月內目標）</strong><br>2–3人專職，執行長直屬<br><strong style="font-weight:600">可以做的事：</strong>全部七大機制・第二層制度文件・內部稽核・HR②④⑤</div>
+<div class="dopt" style="background:#fafafa;border:1px solid #eee"><strong style="font-weight:600">強化型（準IPO階段）</strong><br>5–8人完整職能<br><strong style="font-weight:600">觸發條件：</strong>有明確IPO規劃時才考慮</div>
+</div></div>
+<div class="dcard">
+<div class="dcardh"><div class="dnum">D5</div><div><div class="dt">啟動優先序</div><div class="ds">無論選哪個選項，確定後必須當場指定執行負責人。有決策沒負責人，等於沒有決策。</div></div></div>
+<div class="dcardb">
+<div class="dopt" style="background:#E1F5EE;border:2px solid #1D9E75"><strong style="font-weight:600">★ 美國優先（強烈建議）</strong><br>美國分公司的工安訴訟風險是存亡級威脅，法律架構評估越早啟動越好。<br><strong style="font-weight:600">第一步：</strong>委託美國當地工程法律顧問評估分公司轉子公司的步驟・時程・成本</div>
+<div class="dopt" style="background:#fafafa;border:1px solid #eee"><strong style="font-weight:600">日本優先</strong><br>如果日本業務規模顯著大於美國，或美國風險相對可控，可以先從日本開始。<br><strong style="font-weight:600">第一步：</strong>啟動技術複製和知識轉移SOP，讓技術標準在日本系統化落地</div>
+<div class="dopt" style="background:#fafafa;border:1px solid #eee"><strong style="font-weight:600">同步分工</strong><br>GMO成立後且有足夠人力，才可以考慮同步推進美日兩地。<br><strong style="font-weight:600;color:#791F1F">前提：</strong>GMO必須先成立並有足夠人力，否則同步分工只是同步做不完</div>
+</div></div>
+</div>
+<div class="wx">★ D5選定後必須當場指定每個行動的執行負責人，否則「決策」只是一個討論記錄，不會有任何實際推進。</div>
+</div>
+
+<!-- P11 HR人才專項 -->
+<div class="page" id="p11">
+<div class="pt">HR人才專項全盤思路：六大核心專項＋啟動邏輯</div>
+<div class="ps">HR六大核心專項有嚴格依賴順序，前一個的輸出是後一個的設計前提。跨國人才策略：母國中心主義（初期）→ 多國中心主義（中期）→ 全球中心主義（長期）。</div>
+<div class="cx">依賴鏈：①全球組織設計→②全球職等職涯架構→③內部職等職位設計→④職務層級與職責定義→⑤薪酬與留才措施→⑥職能建置與人才發展。任何一個倒序啟動，後面就要重做。</div>
+<table class="tb"><thead><tr><th>專項</th><th>啟動條件</th><th>具體做什麼</th><th>輸出物</th><th>供給下游</th></tr></thead>
+<tbody>
+<tr><td class="rh">① 全球組織設計</td><td><span class="tag tg2">立即啟動</span></td><td>定義總部與各子公司的關係・定位・匯報關係（實線/虛線）・派駐安排・未來區域中台的演化路徑</td><td>全球組織架構圖・報告線說明文件</td><td>②③的層次設計依據</td></tr>
+<tr><td class="rh">② 全球職等職涯架構</td><td><span class="tag tn2">D2確認後</span></td><td>建立G1–G12統一職等框架（架構一套・帶寬多套）・職涯路徑設計（管理職/專業職雙軌制）</td><td>全球職等框架・職涯路徑・薪酬帶寬框架</td><td>③④⑤的設計框架</td></tr>
+<tr><td class="rh">③ 內部職等職位設計</td><td><span class="tag tg2">立即（台灣先）</span></td><td>先把台灣總部自己的職等設計清楚（目前總部也還沒有）・職位分類・G1–G12暫不含薪資數字</td><td>台灣職等表・全球職位清單</td><td>②的錨點・④的結構</td></tr>
+<tr><td class="rh">④ 職務層級與職責定義</td><td><span class="tag tn2">D2確認後</span></td><td>為每個職位寫清楚「工作是什麼・需要什麼能力・決策權限是什麼」（Job Description）</td><td>全套JD文件・能力要求清單</td><td>⑤薪酬設計・⑥人才培育</td></tr>
+<tr><td class="rh">⑤ 薪酬與短中長期留才</td><td><span class="tag ta2">D3確認後</span></td><td>短期（基本薪・績效獎金・派駐加給）・中期（留任獎金・技能加給）・長期（股權/影子股權・長期激勵計畫）</td><td>薪酬結構・激勵方案・留才計畫</td><td>ERP薪酬模組需求</td></tr>
+<tr><td class="rh">⑥ 職能建置與人才發展</td><td><span class="tag tp2">①②③④完成後</span></td><td>核心職能定義・職能缺口分析・技術/管理/跨文化三類培訓路徑・接班計畫・知識庫建立</td><td>職能框架・培訓路徑・知識庫機制</td><td>ERP HR模組需求</td></tr>
+</tbody></table>
+</div>
+
+<!-- P12 其他專項 -->
+<div class="page" id="p12">
+<div class="pt">其他配套專項：區分「一定要做」・「建議做」・「預留接口」</div>
+<div class="ps">人力資源有限時，先做「一定要做」的；「建議做」的在資源允許時推進；「預留接口」的現在不動，但設計制度時要留好空間。</div>
+<div style="margin-bottom:14px"><div class="spc-hd" style="background:#FCEBEB;color:#791F1F">★ 一定要做（缺了會出大問題）</div>
+<table class="tb"><thead><tr><th>專項</th><th>啟動條件</th><th>為什麼一定要做</th><th>具體第一步</th></tr></thead>
+<tbody>
+<tr><td class="rh">授權文件<small style="font-weight:normal;color:#888;display:block">（把授權矩陣正式化，子公司GM簽字確認——大家對邊界達成共識的書面記錄，不是非常硬的法律文件）</small></td><td><span class="tag tg2">D2後立即啟動</span></td><td>集團管控最核心的工具，沒有它子公司和總部都不知道誰能決定什麼，出了問題互相推諉</td><td>設計五大類別的授權矩陣（財務・業務・人事・法律・定價），由GMO起草，子公司GM確認</td></tr>
+<tr><td class="rh">月報模板與預警指標</td><td><span class="tag tg2">立即啟動</span></td><td>讓總部能掌握子公司狀況是一切的基礎。沒有月報，總部是瞎子；沒有預警指標，問題爆炸了才知道</td><td>設計月報模板（財務・業務・工安・人事四個區塊），先給一家子公司試跑</td></tr>
+<tr><td class="rh">集團治理框架文件（第一層制度）</td><td><span class="tag tg2">立即啟動</span></td><td>這是所有其他制度的依據，也是所有員工必須了解的基本原則</td><td>起草集團行為準則和治理原則，執行長確認後發布，所有員工簽署</td></tr>
+</tbody></table></div>
+<div style="margin-bottom:14px"><div class="spc-hd" style="background:#FAEEDA;color:#633806">◎ 建議做（資源允許時推進，建議6–12個月內）</div>
+<table class="tb"><thead><tr><th>專項</th><th>建議時機</th><th>為什麼建議做</th></tr></thead>
+<tbody>
+<tr><td class="rh">各職能治理規則（第二層制度）</td><td><span class="tag ta2">6–12個月</span></td><td>說清楚總部每個職能管什麼・怎麼管，避免重工和缺位。可以先從財務・工安・HR三個職能開始</td></tr>
+<tr><td class="rh">財務系統整合</td><td><span class="tag ta2">6–12個月</span></td><td>統一會計科目，讓總部可以即時看到各子公司財務數據。需要財務核算準則先完成才能做</td></tr>
+<tr><td class="rh">技術知識庫建立</td><td><span class="tag ta2">6個月內</span></td><td>把成功施工案例文件化，讓知識可以跨子公司複製。這是防止技術流失和集團學習失能的關鍵工具</td></tr>
+<tr><td class="rh">集中採購框架合約</td><td><span class="tag ta2">6–12個月</span></td><td>合併採購量，降低採購成本。先盤點各子公司的主要採購項目，評估合併採購的可行性</td></tr>
+</tbody></table></div>
+<div><div class="spc-hd" style="background:#E1F5EE;color:#085041">○ 預留接口（現在不急，但設計制度時要留好空間）</div>
+<table class="tb"><thead><tr><th>專項</th><th>為什麼預留接口就夠</th><th>什麼時候才需要正式啟動</th></tr></thead>
+<tbody>
+<tr><td class="rh">法律架構調整</td><td>這需要根據對當地業務規模和法律風險的評估才能決定，目前建議先了解情況，設計合規框架時預留接口</td><td>業務規模達到一定程度・法律顧問完成評估後決定</td></tr>
+<tr><td class="rh">轉移定價政策</td><td>主要影響稅務，先確保財務核算正確，建議先諮詢稅務顧問了解需求</td><td>母子公司之間的交易規模達到需要稅務規劃的程度時</td></tr>
+<tr><td class="rh">ERP系統導入</td><td>ERP是把「已定義的制度」系統化，制度還沒定義前做ERP就是在沙地上蓋房子</td><td>授權文件完成・HR⑤薪酬完成・第一二層制度文件完成之後</td></tr>
+<tr><td class="rh">ESG合規框架</td><td>目前先把基本合規做好就有很大效果</td><td>工安管理穩定後・客戶開始要求ESG資訊揭露時</td></tr>
+</tbody></table></div>
+</div>
+
+<!-- P13 文件產出清單 -->
+<div class="page" id="p13">
+<div class="pt">各階段文件產出清單：哪些必須產出・哪些建議產出</div>
+<div class="ps">文件是治理建設「做了沒有」最直接的證據。必須產出的文件代表沒有它，這個階段的工作是不完整的；建議產出的文件代表有它會更好，但不是阻塞點。</div>
+<div class="docg">
+<div class="docc" style="border:2px solid #854F0B">
+<div class="docch" style="background:#854F0B">第一階段 0–6個月</div>
+<div class="doccb">
+<div class="must">★ 必須產出（沒有=這個工作沒做完）</div><ul>
+<li>集團治理框架文件（第一層制度）</li>
+<li>集團行為準則（所有員工簽署確認版）</li>
+<li>月報模板（統一格式・四個區塊）</li>
+<li>預警指標清單（5–8個指標・觸發門檻・通報流程）</li>
+<li>授權矩陣文件（GM確認簽署版）</li>
+<li>HR①：全球組織架構圖＋報告線說明文件</li>
+<li>HR③：台灣總部職等表（不含薪資）</li>
+</ul>
+<div class="rec">◎ 建議產出</div><ul>
+<li>各地法律架構評估報告（委託當地法律顧問）</li>
+<li>GMO工作職責與授權書</li>
+</ul>
+</div></div>
+<div class="docc" style="border:2px solid #0F6E56">
+<div class="docch" style="background:#0F6E56">第二階段 6–12個月</div>
+<div class="doccb">
+<div class="must">★ 必須產出</div><ul>
+<li>各職能治理規則（第二層制度，各職能各一份）</li>
+<li>第一份內部稽核報告（含缺失清單・改善計畫）</li>
+<li>HR②：全球職等框架文件（G1–G12職責定義・職涯路徑）</li>
+<li>HR④：全套JD文件（各主要職位的職責・能力・決策權限）</li>
+<li>HR⑤：薪酬結構文件＋短中長期留才方案</li>
+</ul>
+<div class="rec">◎ 建議產出</div><ul>
+<li>技術知識庫（第一批完工專案工程總結報告，至少3份）</li>
+<li>財務系統整合規格文件（會計科目統一版）</li>
+<li>ERP選型需求清單</li>
+<li>集中採購框架合約</li>
+</ul>
+</div></div>
+<div class="docc" style="border:2px solid #534AB7">
+<div class="docch" style="background:#534AB7">第三階段 12–18個月</div>
+<div class="doccb">
+<div class="must">★ 必須產出</div><ul>
+<li>各主體運營制度（第三層制度，各子公司各一份）</li>
+<li>第一份管控效果評估報告</li>
+<li>HR⑥：職能框架文件＋培訓路徑地圖</li>
+<li>接班計畫文件（GM級・技術主管級）</li>
+</ul>
+<div class="rec">◎ 建議產出</div><ul>
+<li>ERP系統上線文件（含業務流程設計）</li>
+<li>授權矩陣更新版（動態校準後）</li>
+<li>組織健康監控報告（第一次員工滿意度調查結果）</li>
+<li>次年治理計畫書</li>
+</ul>
+</div></div>
+</div>
+<div class="cx">使用方式：把這個清單作為每個階段結束時的「完成確認表」。必須產出的文件全部打勾，才算這個階段真正完成，可以進入下一個階段。</div>
+</div>
+
+<!-- P14 回歸與循環 -->
+<div class="page" id="p14">
+<div class="pt">各階段完成後如何回歸緩解痛點・持續優化循環邏輯</div>
+<div class="ps">治理建設不是做完就結束，而是一個持續優化的循環。每個階段的完成，應該要能追蹤到對應哪些痛點的緩解程度。</div>
+<table class="tb"><thead><tr><th>痛點</th><th>第一階段緩解（0–6月）</th><th>第二階段緩解（6–12月）</th><th>第三階段緩解（12–18月）</th></tr></thead>
+<tbody>
+<tr><td class="rh">①合規聲譽崩毀<br><span class="tag tr2">極高</span></td><td>行為準則發布・授權矩陣建立→明確合規底線，員工知道邊界</td><td>第一次內部稽核完成→主動發現和修正合規缺失</td><td>各主體風控制度（第三層）完成→子公司有自己的合規操作手冊</td></tr>
+<tr><td class="rh">②資訊黑箱<br><span class="tag tr2">高</span></td><td>月報模板＋預警指標運作→總部每月固定收到子公司狀況</td><td>財務系統整合完成→總部可即時看到各子公司財務</td><td>ERP導入，數據自動流動→資訊透明度達到最高水準</td></tr>
+<tr><td class="rh">③戰略斷層<br><span class="tag tr2">高</span></td><td>集團治理框架文件確立方向→各子公司知道集團方向和底線</td><td>HR②職等架構＋考核評價機制→統一標準，子公司方向一致</td><td>七大機制完整運作→戰略意志能持續傳達到子公司</td></tr>
+<tr><td class="rh">⑤集團學習失能<br><span class="tag ta2">中</span></td><td>此階段尚無明顯緩解（先把基礎架構建立好）</td><td>技術知識庫第一批上線→成功案例開始跨子公司共享</td><td>HR⑥培訓路徑＋知識庫完整→系統化學習機制建立</td></tr>
+<tr><td class="rh">⑥決策僵化<br><span class="tag ta2">中</span></td><td>授權矩陣完成→子公司在範圍內自主決定，不需要每件事請示</td><td>七大機制運作→快速協調更順暢</td><td>授權矩陣動態校準，持續優化授權邊界</td></tr>
+<tr><td class="rh">⑦資源碎片化<br><span class="tag ta2">中</span></td><td>此階段尚無明顯緩解（先把制度架構建好）</td><td>集中採購框架合約建立→採購成本開始下降</td><td>ERP導入後，資源統籌更系統化</td></tr>
+</tbody></table>
+<div class="sl">持續優化循環（18個月後）</div>
+<div class="ch">
+<span class="cb" style="background:#1E2761;color:#fff">① 執行<br><span style="font-size:9px;opacity:.8">七大機制日常運作</span></span><span class="ca">→</span>
+<span class="cb" style="background:#0F6E56;color:#fff">② 監測<br><span style="font-size:9px;opacity:.8">預警指標・月報・稽核</span></span><span class="ca">→</span>
+<span class="cb" style="background:#791F1F;color:#fff">③ 發現問題<br><span style="font-size:9px;opacity:.8">缺失・偏差・風險</span></span><span class="ca">→</span>
+<span class="cb" style="background:#BA7517;color:#fff">④ 決策處置<br><span style="font-size:9px;opacity:.8">議事決策機制啟動</span></span><span class="ca">→</span>
+<span style="font-size:12px;color:#534AB7;font-weight:600">↩ 回到①</span>
+</div>
+<div class="nx">每完成一次「執行→監測→發現問題→決策處置」的循環，集團治理體系就往前推進一步。隨著循環次數增加：合規風險↓　資訊透明度↑　戰略對齊度↑　執行效率↑ → 七大痛點逐步緩解。<br><br>達到穩定狀態後（18–24個月）：運營管控型升級為戰略管控型，子公司獲得更大的自主空間，集團管控進入成熟期。</div>
+</div>
+
+<!-- P15 18月路線圖 -->
+<div class="page" id="p15">
+<div class="pt">18個月推進路線圖（整合HR全盤與所有專項）</div>
+<div class="ps">三個階段，每個階段有清楚的主題和輸出物。HR專項的依賴邏輯嵌入各階段。</div>
+<div class="phases">
+<div class="phc">
+<div class="phhd" style="background:#854F0B;color:#fff"><div class="pht">第一階段：打地基</div><div class="phs">0–6個月｜現在啟動</div></div>
+<div class="phbd">
+<div style="font-size:9px;font-weight:600;color:#633806;margin-bottom:4px">治理決策與制度建立</div>
+<div class="phi"><div class="phd" style="background:#854F0B"></div>確認管控模式（D2）並達成共識</div>
+<div class="phi"><div class="phd" style="background:#854F0B"></div>完成授權矩陣並正式化確認</div>
+<div class="phi"><div class="phd" style="background:#854F0B"></div>制定集團治理框架文件（第一層制度）</div>
+<div class="phi"><div class="phd" style="background:#854F0B"></div>建立月報模板・KPI框架・預警指標</div>
+<div class="phi"><div class="phd" style="background:#854F0B"></div>指定GMO負責人（兼任起點）</div>
+<div class="phi"><div class="phd" style="background:#854F0B"></div>建立議事決策・請示報告・預警干預三大機制</div>
+<div style="border-top:1px dashed #eee;margin:5px 0;padding-top:4px;font-size:9px;font-weight:600;color:#534AB7">HR專項</div>
+<div class="phi"><div class="phd" style="background:#534AB7"></div><strong>HR①：</strong>全球組織設計（框架版含報告線）</div>
+<div class="phi"><div class="phd" style="background:#534AB7"></div><strong>HR③：</strong>台灣總部內部職等職位設計</div>
+<div class="phi"><div class="phd" style="background:#534AB7"></div>D3 GM角色確認（觸發HR②⑤）</div>
+</div></div>
+<div class="phc">
+<div class="phhd" style="background:#1E2761;color:#fff"><div class="pht">第二階段：建肌肉</div><div class="phs">6–12個月</div></div>
+<div class="phbd">
+<div style="font-size:9px;font-weight:600;color:#1E2761;margin-bottom:4px">強化執行能力</div>
+<div class="phi"><div class="phd" style="background:#1E2761"></div>GMO升級為2–3人專職</div>
+<div class="phi"><div class="phd" style="background:#1E2761"></div>完成各職能治理規則（第二層制度）</div>
+<div class="phi"><div class="phd" style="background:#1E2761"></div>導入財務監控系統（財報整合）</div>
+<div class="phi"><div class="phd" style="background:#1E2761"></div>執行第一輪跨子公司內部稽核</div>
+<div class="phi"><div class="phd" style="background:#1E2761"></div>建立技術知識庫（成功案例文件化）</div>
+<div class="phi"><div class="phd" style="background:#1E2761"></div>完善七大管控機制</div>
+<div style="border-top:1px dashed #eee;margin:5px 0;padding-top:4px;font-size:9px;font-weight:600;color:#534AB7">HR專項</div>
+<div class="phi"><div class="phd" style="background:#534AB7"></div><strong>HR②：</strong>全球職等職涯架構（D2確認後）</div>
+<div class="phi"><div class="phd" style="background:#534AB7"></div><strong>HR④：</strong>職務層級與職責定義</div>
+<div class="phi"><div class="phd" style="background:#534AB7"></div><strong>HR⑤：</strong>薪酬與留才方案（D3後）</div>
+<div class="phi"><div class="phd" style="background:#534AB7"></div>在地人才招募策略啟動</div>
+<div class="phi"><div class="phd" style="background:#534AB7"></div>啟動ERP選型評估（HR⑤完成後）</div>
+</div></div>
+<div class="phc">
+<div class="phhd" style="background:#0F6E56;color:#fff"><div class="pht">第三階段：跑起來</div><div class="phs">12–18個月</div></div>
+<div class="phbd">
+<div style="font-size:9px;font-weight:600;color:#085041;margin-bottom:4px">動態優化與效果評估</div>
+<div class="phi"><div class="phd" style="background:#0F6E56"></div>授權矩陣依實際狀況校準修訂</div>
+<div class="phi"><div class="phd" style="background:#0F6E56"></div>各主體運營制度完成（第三層制度）</div>
+<div class="phi"><div class="phd" style="background:#0F6E56"></div>ERP正式導入</div>
+<div class="phi"><div class="phd" style="background:#0F6E56"></div>管控效果評估（是否達成管控目標）</div>
+<div class="phi"><div class="phd" style="background:#0F6E56"></div>七大管控機制完整落地與持續優化</div>
+<div class="phi"><div class="phd" style="background:#0F6E56"></div>評估區域中台設立時機</div>
+<div style="border-top:1px dashed #eee;margin:5px 0;padding-top:4px;font-size:9px;font-weight:600;color:#534AB7">HR專項</div>
+<div class="phi"><div class="phd" style="background:#534AB7"></div><strong>HR⑥：</strong>職能建置與人才發展</div>
+<div class="phi"><div class="phd" style="background:#534AB7"></div>高潛力人才培養計畫啟動</div>
+<div class="phi"><div class="phd" style="background:#534AB7"></div>接班計畫建立（GM級・技術主管級）</div>
+<div class="phi"><div class="phd" style="background:#534AB7"></div>跨文化管理培訓系統化</div>
+<div class="phi"><div class="phd" style="background:#534AB7"></div>員工滿意度調查・組織健康監控</div>
+</div></div>
+</div>
+</div>
+
+<script>
+function sp(i){
+  var pages=document.querySelectorAll('.page');
+  var tabs=document.querySelectorAll('button.t');
+  for(var j=0;j<pages.length;j++){pages[j].classList.remove('on')}
+  for(var j=0;j<tabs.length;j++){tabs[j].classList.remove('on')}
+  document.getElementById('p'+i).classList.add('on');
+  tabs[i].classList.add('on');
+}
+function tc(id){
+  var b=document.getElementById(id+'b');
+  var a=document.getElementById(id+'a');
+  if(b.classList.contains('on')){b.classList.remove('on');if(a)a.textContent='▼'}
+  else{b.classList.add('on');if(a)a.textContent='▲'}
+}
+function tm(id){
+  var el=document.getElementById(id);
+  if(!el)return;
+  document.querySelectorAll('.md').forEach(function(d){if(d.id!==id)d.classList.remove('on')});
+  el.classList.toggle('on');
+}
+</script>
+</div>
